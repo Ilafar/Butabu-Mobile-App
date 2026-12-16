@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "875416454288",
+    "project_id": "green-guest-462418",
+    "storage_bucket": "green-guest-462418.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:875416454288:android:a84298d5a04e234acec415",
+        "android_client_info": {
+          "package_name": "com.green.guest"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "875416454288-u9jg4g99jps742i275bkh4k5klhrdlfp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0LVr9JMVAlCE6m-ok9XSBJdMDVtV5gT0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "875416454288-u9jg4g99jps742i275bkh4k5klhrdlfp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:875416454288:android:a84298d5a04e234acec415",
+        "android_client_info": {
+          "package_name": "com.activity.butabu"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "875416454288-u9jg4g99jps742i275bkh4k5klhrdlfp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0LVr9JMVAlCE6m-ok9XSBJdMDVtV5gT0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "875416454288-u9jg4g99jps742i275bkh4k5klhrdlfp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
