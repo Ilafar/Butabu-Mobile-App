@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: Lint, Unit Tests & Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: "21"
+          distribution: "temurin"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Android unit tests, JaCoCo coverage, Lint, and Debug build
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest jacocoTestReport lintDebug assembleDebug
+
+      - name: Run companion service tests
+        run: python3 -m unittest discover -s ops -p "test_*.py" -v
+
+      - name: Upload JaCoCo coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-report
+          path: app/build/reports/jacoco/jacocoTestReport/
+
+      - name: Upload Android Lint report
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-lint-report
+          path: app/build/reports/lint-results-debug.html
+
+  container-build:
+    name: Container Build & Healthcheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Start stack with docker compose
+        run: docker compose up -d --build
+
+      - name: Verify /health and /api/words endpoints
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/health; then
+              echo ""
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS "http://127.0.0.1:8080/api/words?difficulty=sade" | head -c 500
+          echo ""
+          echo "=== Structured Container Logs ==="
+          docker compose logs --tail=20
+
+      - name: Tear down stack
+        if: always()
+        run: docker compose down -v
+
+  semgrep:
+    name: Semgrep SAST
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Semgrep static analysis
+        run: semgrep scan --config p/python --config p/dockerfile --config p/kotlin --metrics=off --error
+
+  trivy:
+    name: Trivy Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build companion container image
+        run: docker build -t butabu-companion:ci .
+
+      - name: Run Trivy filesystem and misconfiguration scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          scanners: "vuln,secret,misconfig"
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "0"
+
+      - name: Run Trivy container image scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "butabu-companion:ci"
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "0"
