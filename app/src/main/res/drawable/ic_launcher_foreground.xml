@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Back Card: Warm Gold Fanned Right -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="13"
+        android:translateX="4.5"
+        android:translateY="-0.5">
+        <path android:pathData="M43,28 H65 A8,8 0 0 1 73,36 V69 A8,8 0 0 1 65,77 H43 A8,8 0 0 1 35,69 V36 A8,8 0 0 1 43,28 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="35"
+                    android:startY="28"
+                    android:endX="73"
+                    android:endY="77"
+                    android:type="linear">
+                    <item android:color="#FFD54F" android:offset="0.0" />
+                    <item android:color="#FFB300" android:offset="0.6" />
+                    <item android:color="#F59E0B" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+
+    <!-- Soft Shadow Under Front Card -->
+    <group
+        android:pivotX="50"
+        android:pivotY="54"
+        android:rotation="-5"
+        android:translateX="-1.5"
+        android:translateY="2.5">
+        <path
+            android:fillColor="#30160229"
+            android:pathData="M40,29 H62 A8,8 0 0 1 70,37 V70 A8,8 0 0 1 62,78 H40 A8,8 0 0 1 32,70 V37 A8,8 0 0 1 40,29 Z" />
+    </group>
+
+    <!-- Front Card: Crisp White Tabu Card Fanned Gently Left -->
+    <group
+        android:pivotX="50"
+        android:pivotY="54"
+        android:rotation="-5"
+        android:translateX="-3"
+        android:translateY="0.5">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M40,29 H62 A8,8 0 0 1 70,37 V70 A8,8 0 0 1 62,78 H40 A8,8 0 0 1 32,70 V37 A8,8 0 0 1 40,29 Z" />
+
+        <!-- Target Word Header Pill -->
+        <path android:pathData="M42,35.5 H60 A4.5,4.5 0 0 1 64.5,40 V40 A4.5,4.5 0 0 1 60,44.5 H42 A4.5,4.5 0 0 1 37.5,40 V40 A4.5,4.5 0 0 1 42,35.5 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="37.5"
+                    android:startY="40"
+                    android:endX="64.5"
+                    android:endY="40"
+                    android:type="linear">
+                    <item android:color="#5E1FA8" android:offset="0.0" />
+                    <item android:color="#3B0B6E" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Minimalist Target Word Dash Inside Header -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M45.5,38.7 H56.5 A1.3,1.3 0 0 1 57.8,40 V40 A1.3,1.3 0 0 1 56.5,41.3 H45.5 A1.3,1.3 0 0 1 44.2,40 V40 A1.3,1.3 0 0 1 45.5,38.7 Z" />
+
+        <!-- Taboo Word Lines (clean left-aligned rhythm) -->
+        <path
+            android:fillColor="#D4BEE8"
+            android:pathData="M40.5,51 H61.5 A1.8,1.8 0 0 1 63.3,52.8 V52.8 A1.8,1.8 0 0 1 61.5,54.6 H40.5 A1.8,1.8 0 0 1 38.7,52.8 V52.8 A1.8,1.8 0 0 1 40.5,51 Z" />
+        <path
+            android:fillColor="#D4BEE8"
+            android:pathData="M40.5,58.5 H57.5 A1.8,1.8 0 0 1 59.3,60.3 V60.3 A1.8,1.8 0 0 1 57.5,62.1 H40.5 A1.8,1.8 0 0 1 38.7,60.3 V60.3 A1.8,1.8 0 0 1 40.5,58.5 Z" />
+        <path
+            android:fillColor="#E5D7F2"
+            android:pathData="M40.5,66 H52.5 A1.8,1.8 0 0 1 54.3,67.8 V67.8 A1.8,1.8 0 0 1 52.5,69.6 H40.5 A1.8,1.8 0 0 1 38.7,67.8 V67.8 A1.8,1.8 0 0 1 40.5,66 Z" />
+    </group>
+
+    <!-- Tabu X Badge Cutout Halo -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M67,58.5 A11.5,11.5 0 1,1 67,81.5 A11.5,11.5 0 1,1 67,58.5 Z" />
+
+    <!-- Tabu X Badge Vibrant Coral-Red Circle -->
+    <path android:pathData="M67,60.8 A9.2,9.2 0 1,1 67,79.2 A9.2,9.2 0 1,1 67,60.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="60"
+                android:startY="62"
+                android:endX="74"
+                android:endY="78"
+                android:type="linear">
+                <item android:color="#FF5252" android:offset="0.0" />
+                <item android:color="#DC2626" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Crisp White X Mark -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M63.5,66.5 L70.5,73.5 M70.5,66.5 L63.5,73.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.8" />
+</vector>
